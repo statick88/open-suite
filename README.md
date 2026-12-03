@@ -256,6 +256,11 @@ Releasing is a maintainer job, described in
 [MAINTAINING.md](MAINTAINING.md): `./release.sh` builds the self-contained
 release jar and `./package-appimage.sh` packs the AppImage that is published.
 
+On macOS arm64, `./package-macos-arm64.sh` can build an **unsigned validation
+DMG** from the development jar. It is not a supported release: it is neither
+signed nor notarized, and the current engine/browser acquisition and process
+supervision paths remain Linux-specific.
+
 The only compiled-in dependencies are BouncyCastle (the proxy CA) and a Brotli
 decoder. The scan engine, testing browser and a portable JDK are fetched on
 demand by `./fetch-zap.sh`, `./fetch-browser.sh` and `./fetch-jdk.sh`; bundled
