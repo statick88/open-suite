@@ -31,3 +31,4 @@ L9. Built an unsigned arm64 DMG with JDK 25 `jpackage`; `hdiutil verify` passed 
 L10. Installed the validation DMG as `/Applications/OpenSuite Validation.app` without replacing the pre-existing `/Applications/OpenSuite.app`. The installed arm64 launcher opened to the startup-project UI; a local verification screenshot was captured and is not published.
 L11. propone el issue y trabaja en el pr
 L12. Evidence: the installed macOS arm64 candidate reaches the Proxy UI, but Open browser reports that no Chromium-based browser was found and the bundled browser supports 64-bit Linux only. Upstream issue #44 records the scoped proposal.
+L13. Commit e914ed3 adds macOS discovery for locally installed Google Chrome, Chromium, and Brave application bundles. It restores manual Open browser when one is installed; pinned macOS browser/driver acquisition and portable ZAP supervision remain separate work before AJAX scans can be supported.
