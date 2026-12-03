@@ -37,6 +37,15 @@ public final class BrowserInstallerTest {
     public void run() {
         Harness.suite("browser installer");
 
+        Harness.test("macOS browser discovery includes system and user application bundles", () -> {
+            java.io.File home = new java.io.File("/Users/alice");
+            java.util.List<java.io.File> found = EmbeddedBrowser.macBrowserCandidates(home);
+            Expect.isTrue(found.contains(new java.io.File("/Applications/Google Chrome.app/Contents/MacOS/Google Chrome")), "system Chrome");
+            Expect.isTrue(found.contains(new java.io.File(home, "Applications/Google Chrome.app/Contents/MacOS/Google Chrome")), "user Chrome");
+            Expect.isTrue(found.contains(new java.io.File("/Applications/Chromium.app/Contents/MacOS/Chromium")), "system Chromium");
+            Expect.isTrue(found.contains(new java.io.File(home, "Applications/Brave Browser.app/Contents/MacOS/Brave Browser")), "user Brave");
+        });
+
         Harness.test("a browser fetched by an earlier version is moved out of plain sight, once", () -> { try {
             java.io.File home = java.nio.file.Files.createTempDirectory("oshome").toFile();
             java.io.File old = new java.io.File(home, "opensuite/browser/chrome-linux");

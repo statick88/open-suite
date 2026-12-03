@@ -145,6 +145,20 @@ public final class EmbeddedBrowser {
         return new File(fetchedRoot(home), "browser");
     }
 
+    /** Likely executable paths inside Chromium-family macOS application bundles. */
+    static List<File> macBrowserCandidates(File home) {
+        List<File> found = new ArrayList<>();
+        String[][] apps = {
+            {"Google Chrome.app", "Google Chrome"},
+            {"Chromium.app", "Chromium"},
+            {"Brave Browser.app", "Brave Browser"},
+        };
+        for (File applications : new File[]{new File("/Applications"), new File(home, "Applications")}) {
+            for (String[] app : apps) found.add(new File(applications, app[0] + "/Contents/MacOS/" + app[1]));
+        }
+        return found;
+    }
+
     /** True if a Chromium-family browser can be found. */
     public static boolean available() { return findBinary() != null; }
 
@@ -203,6 +217,11 @@ public final class EmbeddedBrowser {
         // machine has no browser installed.
         File bundled = bundledBrowser();
         if (bundled != null) return bundled.getAbsolutePath();
+        if (System.getProperty("os.name", "").startsWith("Mac")) {
+            for (File c : macBrowserCandidates(new File(System.getProperty("user.home")))) {
+                if (c.canExecute()) return c.getAbsolutePath();
+            }
+        }
         for (String c : CANDIDATES) {
             if (new File(c).canExecute()) return c;
         }
